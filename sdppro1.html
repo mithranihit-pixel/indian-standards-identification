@@ -1,0 +1,938 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Indian Standards Recommendation System</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5fa;
+    margin: 0;
+    color: #333;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 0 20px;
+}
+
+.navbar h2 {
+    color: #173b68;
+    margin: 0;
+}
+
+.navbar button {
+    margin: 3px;
+    padding: 10px 16px;
+}
+
+/* BUTTONS */
+
+button {
+    background: #173b68;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #245b96;
+}
+
+/* HOMEPAGE */
+
+.hero {
+    background: linear-gradient(135deg, #173b68, #3678b8);
+    color: white;
+    text-align: center;
+    padding: 75px 25px;
+    border-radius: 12px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.hero button {
+    background: white;
+    color: #173b68;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.home-section {
+    margin-top: 35px;
+}
+
+.home-section h2 {
+    color: #173b68;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.feature-card {
+    background: white;
+    padding: 22px;
+    border-radius: 9px;
+    border-left: 5px solid #173b68;
+    box-shadow: 0 2px 7px #ddd;
+}
+
+.feature-card h3 {
+    color: #173b68;
+}
+
+.about {
+    background: white;
+    padding: 22px;
+    border-radius: 9px;
+    line-height: 1.7;
+}
+
+/* STANDARDS PAGE */
+
+.page-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    font-size: 15px;
+    resize: vertical;
+}
+
+.section {
+    margin-top: 25px;
+}
+
+.result {
+    background: #f7f9fc;
+    padding: 16px;
+    margin-top: 15px;
+    border-left: 5px solid #173b68;
+    border-radius: 6px;
+}
+
+.rank {
+    color: #087443;
+}
+
+.score {
+    color: #173b68;
+    font-weight: bold;
+}
+
+.description {
+    line-height: 1.6;
+    color: #444;
+}
+
+.no-result {
+    background: #fff3e0;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    text-align: center;
+    color: #666;
+    margin-top: 40px;
+    padding: 20px;
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- NAVIGATION BAR -->
+
+<div class="navbar">
+
+    <h2>STANDARD FINDER</h2>
+
+    <div>
+        <button onclick="showHome()">Home</button>
+
+        <button onclick="showStandards()">
+            Identify Standards
+        </button>
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!--             HOMEPAGE              -->
+<!-- ================================= -->
+
+<div id="homePage">
+
+    <div class="hero">
+
+        <h1>Indian Standards Recommendation System</h1>
+
+        <p>
+            Find the right Indian Standards for your
+            product procurement specifications.
+        </p>
+
+        <p>
+            Identify, compare and rank potentially
+            relevant standards using keyword matching.
+        </p>
+
+        <button onclick="showStandards()">
+            Get Started →
+        </button>
+
+    </div>
+
+
+    <!-- ABOUT PROJECT -->
+
+    <div class="home-section">
+
+        <h2>About Our Project</h2>
+
+        <div class="about">
+
+            <p>
+                The Indian Standards Recommendation System
+                is designed to simplify the process of
+                identifying potentially applicable Indian
+                Standards for different products.
+            </p>
+
+            <p>
+                Users can enter product procurement
+                specifications, and the system analyses
+                the entered text to identify possible
+                standards from its database.
+            </p>
+
+            <p>
+                Using text preprocessing, keyword extraction
+                and matching techniques, the system ranks
+                the identified standards according to
+                their matching scores.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- FEATURES -->
+
+    <div class="home-section">
+
+        <h2>Our Key Features</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <h3>Product Identification</h3>
+
+                <p>
+                    Enter product specifications to
+                    identify possible Indian Standards.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Multiple Standards</h3>
+
+                <p>
+                    Identify multiple possible standards
+                    stored for different product categories.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Smart Ranking</h3>
+
+                <p>
+                    Rank matching standards according
+                    to their keyword matching scores.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Standard Descriptions</h3>
+
+                <p>
+                    View standard codes, titles and
+                    descriptions of matching results.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HOW IT WORKS -->
+
+    <div class="home-section">
+
+        <h2>How It Works</h2>
+
+        <div class="about">
+
+            <ol>
+                <li>Enter the product procurement specification.</li>
+
+                <li>The system preprocesses the entered text.</li>
+
+                <li>Important keywords are extracted.</li>
+
+                <li>Keywords are compared with the standards database.</li>
+
+                <li>Matching standards receive scores.</li>
+
+                <li>Standards are ranked and displayed.</li>
+            </ol>
+
+        </div>
+
+    </div>
+
+
+    <!-- GET STARTED -->
+
+    <div class="home-section about">
+
+        <h2>Ready to Find the Standards?</h2>
+
+        <p>
+            Start identifying and ranking possible
+            Indian Standards for your product.
+        </p>
+
+        <button onclick="showStandards()">
+            Identify Standards →
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!--       STANDARDS IDENTIFICATION    -->
+<!-- ================================= -->
+
+<div id="standardsPage" class="hidden">
+
+    <div class="page-card">
+
+        <h1>Identify Indian Standards</h1>
+
+        <p>
+            Enter a product name or procurement
+            specification to find matching standards.
+        </p>
+
+        <textarea id="productInput"
+        placeholder="Example: Fly ash based Portland Pozzolana Cement for construction"></textarea>
+
+        <button onclick="identifyStandards()">
+            Identify and Rank Standards
+        </button>
+
+        <div class="section">
+
+            <h3>Processed Input</h3>
+
+            <p id="processedText">
+                Waiting for input...
+            </p>
+
+        </div>
+
+        <div class="section">
+
+            <h3>Extracted Keywords</h3>
+
+            <p id="keywords">
+                Waiting for input...
+            </p>
+
+        </div>
+
+        <div class="section">
+
+            <h3>Ranked Indian Standards</h3>
+
+            <div id="results">
+                Matching standards will appear here.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+    <p>
+        Indian Standards Recommendation System
+    </p>
+
+    <p>
+        SDP Project | Product Standard Identification
+    </p>
+
+</div>
+
+</div>
+
+
+<script>
+
+// ======================================
+// 1. STANDARDS DATABASE
+// ======================================
+
+const standardsDatabase = [
+
+    // CEMENT
+
+    {
+        product: "Cement",
+        code: "IS 269:2015",
+        title: "Ordinary Portland Cement",
+        description: "Specification for ordinary Portland cement used in general construction.",
+        keywords: ["ordinary portland cement", "opc", "ordinary cement"]
+    },
+
+    {
+        product: "Cement",
+        code: "IS 1489 (Part 1):2015",
+        title: "Portland Pozzolana Cement - Fly Ash Based",
+        description: "Specification for Portland Pozzolana Cement manufactured using fly ash.",
+        keywords: ["fly ash based cement", "fly ash cement", "fly ash based portland pozzolana cement"]
+    },
+
+    {
+        product: "Cement",
+        code: "IS 1489 (Part 2):2015",
+        title: "Portland Pozzolana Cement - Calcined Clay Based",
+        description: "Specification for Portland Pozzolana Cement manufactured using calcined clay.",
+        keywords: ["calcined clay cement", "calcined clay based cement", "portland pozzolana calcined clay"]
+    },
+
+    {
+        product: "Cement",
+        code: "IS 455:2015",
+        title: "Portland Slag Cement",
+        description: "Specification for Portland slag cement used in construction.",
+        keywords: ["portland slag cement", "slag cement"]
+    },
+
+    {
+        product: "Cement",
+        code: "IS 8042:2015",
+        title: "White Portland Cement",
+        description: "Specification for white Portland cement.",
+        keywords: ["white cement", "white portland cement"]
+    },
+
+    {
+        product: "Cement",
+        code: "IS 8041:1990",
+        title: "Rapid Hardening Portland Cement",
+        description: "Specification for rapid hardening Portland cement.",
+        keywords: ["rapid hardening cement", "rapid hardening portland cement"]
+    },
+
+    {
+        product: "Cement",
+        code: "IS 12330",
+        title: "Sulphate Resisting Portland Cement",
+        description: "Specification for cement intended for use where sulphate resistance is required.",
+        keywords: ["sulphate resisting cement", "sulfate resisting cement"]
+    },
+
+    {
+        product: "Cement",
+        code: "IS 12600",
+        title: "Low Heat Portland Cement",
+        description: "Specification for low heat Portland cement.",
+        keywords: ["low heat cement", "low heat portland cement"]
+    },
+
+    {
+        product: "Cement",
+        code: "IS 16415:2015",
+        title: "Composite Cement",
+        description: "Specification for composite cement.",
+        keywords: ["composite cement"]
+    },
+
+
+    // STEEL
+
+    {
+        product: "Steel",
+        code: "IS 1786:2008",
+        title: "High Strength Deformed Steel Bars and Wires",
+        description: "Requirements for high strength deformed steel bars and wires used for concrete reinforcement.",
+        keywords: ["tmt bars", "reinforcement bars", "deformed steel bars", "high strength steel bars"]
+    },
+
+    {
+        product: "Steel",
+        code: "IS 432 (Part 1):1982",
+        title: "Mild Steel and Medium Tensile Steel Bars",
+        description: "Requirements for mild steel and medium tensile steel bars used for concrete reinforcement.",
+        keywords: ["mild steel bars", "medium tensile steel bars", "mild steel reinforcement"]
+    },
+
+    {
+        product: "Steel",
+        code: "IS 432 (Part 2):1982",
+        title: "Hard Drawn Steel Wire",
+        description: "Requirements for hard-drawn steel wire used for concrete reinforcement.",
+        keywords: ["hard drawn steel wire", "reinforcement steel wire"]
+    },
+
+    {
+        product: "Steel",
+        code: "IS 2062:2011",
+        title: "Hot Rolled Structural Steel",
+        description: "Requirements for hot rolled structural steel used in engineering and construction.",
+        keywords: ["structural steel", "hot rolled steel", "structural steel plates"]
+    },
+
+
+    // PIPES
+
+    {
+        product: "Pipes",
+        code: "IS 4984:2016",
+        title: "Polyethylene Pipes for Water Supply",
+        description: "Requirements for polyethylene pipes used in water supply.",
+        keywords: ["hdpe pipes", "polyethylene pipes", "hdpe water supply pipes"]
+    },
+
+    {
+        product: "Pipes",
+        code: "IS 4985:2021",
+        title: "Unplasticized PVC Pipes for Potable Water Supplies",
+        description: "Requirements for PVC-U pipes used for potable water supplies.",
+        keywords: ["pvc pipes", "pvc u pipes", "unplasticized pvc pipes", "pvc water pipes"]
+    },
+
+    {
+        product: "Pipes",
+        code: "IS 15778:2007",
+        title: "CPVC Pipes for Potable Hot and Cold Water",
+        description: "Requirements for CPVC pipes used in hot and cold potable water distribution.",
+        keywords: ["cpvc pipes", "hot water pipes", "cold water cpvc pipes"]
+    },
+
+    {
+        product: "Pipes",
+        code: "IS 458:2021",
+        title: "Precast Concrete Pipes",
+        description: "Requirements for precast concrete pipes with and without reinforcement.",
+        keywords: ["concrete pipes", "precast concrete pipes", "reinforced concrete pipes"]
+    },
+
+
+    // CONCRETE BLOCKS
+
+    {
+        product: "Concrete Blocks",
+        code: "IS 2185 (Part 1):2005",
+        title: "Hollow and Solid Concrete Blocks",
+        description: "Requirements for hollow and solid concrete masonry units.",
+        keywords: ["solid concrete blocks", "hollow concrete blocks", "concrete masonry blocks"]
+    },
+
+    {
+        product: "Concrete Blocks",
+        code: "IS 2185 (Part 2):1983",
+        title: "Lightweight Concrete Blocks",
+        description: "Requirements for hollow and solid lightweight concrete masonry units.",
+        keywords: ["lightweight concrete blocks", "lightweight masonry blocks"]
+    },
+
+    {
+        product: "Concrete Blocks",
+        code: "IS 2185 (Part 3):1984",
+        title: "Autoclaved Cellular Aerated Concrete Blocks",
+        description: "Requirements for autoclaved cellular aerated concrete masonry units.",
+        keywords: ["aac blocks", "aerated concrete blocks", "autoclaved cellular concrete blocks"]
+    },
+
+    {
+        product: "Concrete Blocks",
+        code: "IS 2185 (Part 4):2008",
+        title: "Preformed Foam Cellular Concrete Blocks",
+        description: "Requirements for preformed foam cellular concrete blocks.",
+        keywords: ["foam concrete blocks", "preformed foam blocks"]
+    },
+
+
+    // CERAMIC TILES
+
+    {
+        product: "Ceramic Tiles",
+        code: "IS 15622:2017",
+        title: "Pressed Ceramic Tiles",
+        description: "Specification for pressed ceramic tiles.",
+        keywords: ["ceramic tiles", "pressed ceramic tiles", "floor ceramic tiles", "wall ceramic tiles"]
+    },
+
+    {
+        product: "Ceramic Tiles",
+        code: "IS 4457:2007",
+        title: "Ceramic Unglazed Vitreous Acid Resisting Tiles",
+        description: "Specification for unglazed vitreous acid resisting ceramic tiles.",
+        keywords: ["unglazed ceramic tiles", "acid resisting tiles", "vitreous tiles"]
+    },
+
+
+    // DRINKING WATER
+
+    {
+        product: "Drinking Water",
+        code: "IS 14543:2024",
+        title: "Packaged Drinking Water",
+        description: "Specification for packaged drinking water.",
+        keywords: ["packaged drinking water", "bottled drinking water"]
+    },
+
+    {
+        product: "Drinking Water",
+        code: "IS 13428:2024",
+        title: "Packaged Natural Mineral Water",
+        description: "Specification for packaged natural mineral water.",
+        keywords: ["natural mineral water", "packaged mineral water"]
+    },
+
+
+    // ELECTRICAL CABLES
+
+    {
+        product: "Electrical Cables",
+        code: "IS 694:2010",
+        title: "PVC Insulated Cables",
+        description: "Specification for PVC insulated cables and flexible cords for specified electrical applications.",
+        keywords: ["pvc insulated cables", "pvc electrical cables", "pvc wires"]
+    },
+
+
+    // AGGREGATES
+
+    {
+        product: "Aggregates",
+        code: "IS 383:2016",
+        title: "Coarse and Fine Aggregates for Concrete",
+        description: "Specification for coarse and fine aggregates used in concrete.",
+        keywords: ["coarse aggregates", "fine aggregates", "concrete aggregates", "sand for concrete"]
+    },
+
+
+    // HELMETS
+
+    {
+        product: "Helmets",
+        code: "IS 4151:2015",
+        title: "Protective Helmet for Two Wheeler Riders",
+        description: "Specification for protective helmets used by two-wheeler riders.",
+        keywords: ["two wheeler helmet", "motorcycle helmet", "protective helmet"]
+    },
+
+
+    // PLYWOOD
+
+    {
+        product: "Plywood",
+        code: "IS 4990:2024",
+        title: "Plywood for Concrete Shuttering Works",
+        description: "Specification for plywood used in concrete shuttering work.",
+        keywords: ["shuttering plywood", "concrete shuttering plywood", "formwork plywood"]
+    }
+
+];
+
+
+// ======================================
+// 2. PAGE NAVIGATION
+// ======================================
+
+function showHome() {
+
+    document.getElementById("homePage")
+        .classList.remove("hidden");
+
+    document.getElementById("standardsPage")
+        .classList.add("hidden");
+
+}
+
+
+function showStandards() {
+
+    document.getElementById("homePage")
+        .classList.add("hidden");
+
+    document.getElementById("standardsPage")
+        .classList.remove("hidden");
+
+}
+
+
+// ======================================
+// 3. TEXT PREPROCESSING
+// ======================================
+
+function preprocessText(text) {
+
+    return text
+        .toLowerCase()
+        .replace(/[^\w\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+}
+
+
+// ======================================
+// 4. KEYWORD EXTRACTION
+// ======================================
+
+function extractKeywords(text) {
+
+    const stopWords = [
+        "the", "for", "and", "with",
+        "used", "in", "of", "to",
+        "a", "an", "is", "by"
+    ];
+
+    return text.split(" ").filter(word =>
+        word.length > 1 && !stopWords.includes(word)
+    );
+
+}
+
+
+// ======================================
+// 5. MATCH SCORE CALCULATION
+// ======================================
+
+function calculateScore(input, standard) {
+
+    let score = 0;
+
+    const inputWords = input.split(" ");
+
+    standard.keywords.forEach(keyword => {
+
+        const cleanKeyword = preprocessText(keyword);
+
+        if (input.includes(cleanKeyword)) {
+
+            score += 15 + (cleanKeyword.split(" ").length * 5);
+
+        } else {
+
+            const keywordWords = cleanKeyword.split(" ");
+
+            keywordWords.forEach(word => {
+
+                if (
+                    word.length > 2 &&
+                    inputWords.includes(word)
+                ) {
+                    score += 2;
+                }
+
+            });
+
+        }
+
+    });
+
+    return score;
+
+}
+
+
+// ======================================
+// 6. IDENTIFY AND RANK STANDARDS
+// ======================================
+
+function identifyStandards() {
+
+    const originalInput =
+        document.getElementById("productInput").value;
+
+    if (originalInput.trim() === "") {
+
+        alert("Please enter a product specification.");
+        return;
+
+    }
+
+    const processedInput = preprocessText(originalInput);
+
+    const extractedKeywords = extractKeywords(processedInput);
+
+    document.getElementById("processedText").innerText =
+        processedInput;
+
+    document.getElementById("keywords").innerText =
+        extractedKeywords.join(", ");
+
+
+    // Compare input with every standard
+
+    let matchedStandards = standardsDatabase.map(standard => {
+
+        return {
+            ...standard,
+            score: calculateScore(processedInput, standard)
+        };
+
+    });
+
+
+    // Keep only matching standards
+
+    matchedStandards = matchedStandards.filter(
+        standard => standard.score > 0
+    );
+
+
+    // Highest score first
+
+    matchedStandards.sort((a, b) => b.score - a.score);
+
+
+    // Display results
+
+    const resultsDiv = document.getElementById("results");
+
+    resultsDiv.innerHTML = "";
+
+    if (matchedStandards.length === 0) {
+
+        resultsDiv.innerHTML = `
+            <div class="no-result">
+                <h3>No matching standards found</h3>
+                <p>
+                    Please enter a more specific
+                    product description.
+                </p>
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    matchedStandards.forEach((standard, index) => {
+
+        const resultCard = document.createElement("div");
+
+        resultCard.className = "result";
+
+        resultCard.innerHTML = `
+
+            <h3 class="rank">Rank ${index + 1}</h3>
+
+            <h4>${standard.code}</h4>
+
+            <p>
+                <strong>Product:</strong>
+                ${standard.product}
+            </p>
+
+            <p>
+                <strong>Standard:</strong>
+                ${standard.title}
+            </p>
+
+            <p class="description">
+                <strong>Description:</strong>
+                ${standard.description}
+            </p>
+
+            <p class="score">
+                Match Score: ${standard.score}
+            </p>
+
+        `;
+
+        resultsDiv.appendChild(resultCard);
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
