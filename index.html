@@ -370,11 +370,6 @@ textarea {
 
 </div>
 
-
-<!-- ================================= -->
-<!--       STANDARDS IDENTIFICATION    -->
-<!-- ================================= -->
-
 <div id="standardsPage" class="hidden">
 
     <div class="page-card">
@@ -447,13 +442,7 @@ textarea {
 
 <script>
 
-// ======================================
-// 1. STANDARDS DATABASE
-// ======================================
-
 const standardsDatabase = [
-
-    // CEMENT
 
     {
         product: "Cement",
@@ -527,9 +516,6 @@ const standardsDatabase = [
         keywords: ["composite cement"]
     },
 
-
-    // STEEL
-
     {
         product: "Steel",
         code: "IS 1786:2008",
@@ -561,9 +547,6 @@ const standardsDatabase = [
         description: "Requirements for hot rolled structural steel used in engineering and construction.",
         keywords: ["structural steel", "hot rolled steel", "structural steel plates"]
     },
-
-
-    // PIPES
 
     {
         product: "Pipes",
@@ -597,9 +580,6 @@ const standardsDatabase = [
         keywords: ["concrete pipes", "precast concrete pipes", "reinforced concrete pipes"]
     },
 
-
-    // CONCRETE BLOCKS
-
     {
         product: "Concrete Blocks",
         code: "IS 2185 (Part 1):2005",
@@ -632,9 +612,6 @@ const standardsDatabase = [
         keywords: ["foam concrete blocks", "preformed foam blocks"]
     },
 
-
-    // CERAMIC TILES
-
     {
         product: "Ceramic Tiles",
         code: "IS 15622:2017",
@@ -651,50 +628,7 @@ const standardsDatabase = [
         keywords: ["unglazed ceramic tiles", "acid resisting tiles", "vitreous tiles"]
     },
 
-
-    // DRINKING WATER
-
-    {
-        product: "Drinking Water",
-        code: "IS 14543:2024",
-        title: "Packaged Drinking Water",
-        description: "Specification for packaged drinking water.",
-        keywords: ["packaged drinking water", "bottled drinking water"]
-    },
-
-    {
-        product: "Drinking Water",
-        code: "IS 13428:2024",
-        title: "Packaged Natural Mineral Water",
-        description: "Specification for packaged natural mineral water.",
-        keywords: ["natural mineral water", "packaged mineral water"]
-    },
-
-
-    // ELECTRICAL CABLES
-
-    {
-        product: "Electrical Cables",
-        code: "IS 694:2010",
-        title: "PVC Insulated Cables",
-        description: "Specification for PVC insulated cables and flexible cords for specified electrical applications.",
-        keywords: ["pvc insulated cables", "pvc electrical cables", "pvc wires"]
-    },
-
-
-    // AGGREGATES
-
-    {
-        product: "Aggregates",
-        code: "IS 383:2016",
-        title: "Coarse and Fine Aggregates for Concrete",
-        description: "Specification for coarse and fine aggregates used in concrete.",
-        keywords: ["coarse aggregates", "fine aggregates", "concrete aggregates", "sand for concrete"]
-    },
-
-
-    // HELMETS
-
+    
     {
         product: "Helmets",
         code: "IS 4151:2015",
@@ -703,23 +637,22 @@ const standardsDatabase = [
         keywords: ["two wheeler helmet", "motorcycle helmet", "protective helmet"]
     },
 
-
-    // PLYWOOD
+    {
+        product: "Helmets",
+        code: "IS 2925:2012",
+        title: "Protective Helmets for Industrial Workers",
+        description: "Specification for protective helmets used by industrial workers.",
+        keywords: ["industrial helmet", "safety helmet", "protective helmet"]
+    },
 
     {
-        product: "Plywood",
-        code: "IS 4990:2024",
-        title: "Plywood for Concrete Shuttering Works",
-        description: "Specification for plywood used in concrete shuttering work.",
-        keywords: ["shuttering plywood", "concrete shuttering plywood", "formwork plywood"]
+        product: "Helmets",
+        code: "IS 5983:2015",
+        title: "Protective Helmets for Sports",
+        description: "Specification for protective helmets used in sports activities.",
+        keywords: ["sports helmet", "protective sports helmet", "helmet for sports"]
     }
-
-];
-
-
-// ======================================
-// 2. PAGE NAVIGATION
-// ======================================
+]
 
 function showHome() {
 
@@ -742,11 +675,6 @@ function showStandards() {
 
 }
 
-
-// ======================================
-// 3. TEXT PREPROCESSING
-// ======================================
-
 function preprocessText(text) {
 
     return text
@@ -756,11 +684,6 @@ function preprocessText(text) {
         .trim();
 
 }
-
-
-// ======================================
-// 4. KEYWORD EXTRACTION
-// ======================================
 
 function extractKeywords(text) {
 
@@ -775,11 +698,6 @@ function extractKeywords(text) {
     );
 
 }
-
-
-// ======================================
-// 5. MATCH SCORE CALCULATION
-// ======================================
 
 function calculateScore(input, standard) {
 
@@ -818,11 +736,6 @@ function calculateScore(input, standard) {
 
 }
 
-
-// ======================================
-// 6. IDENTIFY AND RANK STANDARDS
-// ======================================
-
 function identifyStandards() {
 
     const originalInput =
@@ -845,9 +758,6 @@ function identifyStandards() {
     document.getElementById("keywords").innerText =
         extractedKeywords.join(", ");
 
-
-    // Compare input with every standard
-
     let matchedStandards = standardsDatabase.map(standard => {
 
         return {
@@ -857,20 +767,11 @@ function identifyStandards() {
 
     });
 
-
-    // Keep only matching standards
-
     matchedStandards = matchedStandards.filter(
         standard => standard.score > 0
     );
 
-
-    // Highest score first
-
     matchedStandards.sort((a, b) => b.score - a.score);
-
-
-    // Display results
 
     const resultsDiv = document.getElementById("results");
 
@@ -891,7 +792,6 @@ function identifyStandards() {
         return;
 
     }
-
 
     matchedStandards.forEach((standard, index) => {
 
